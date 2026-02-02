@@ -1,0 +1,106 @@
+/* Team Showcase Block Editor Styles */
+
+.team-showcase-block-editor,
+.team-filter-block-editor {
+    border: 2px dashed #e1e1e1;
+    padding: 20px;
+    text-align: center;
+    background: #f9f9f9;
+    margin: 10px 0;
+}
+
+.team-showcase-block-preview,
+.team-filter-block-preview {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.team-showcase-block-editor .block-icon,
+.team-filter-block-editor .block-icon {
+    font-size: 48px;
+    color: #007cba;
+    margin-bottom: 15px;
+}
+
+.team-showcase-block-editor .block-icon .dashicons,
+.team-filter-block-editor .block-icon .dashicons {
+    width: 48px;
+    height: 48px;
+    font-size: 48px;
+}
+
+.team-showcase-block-editor h3,
+.team-filter-block-editor h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.team-showcase-block-editor .block-settings,
+.team-filter-block-editor .block-settings {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+    text-align: left;
+    border: 1px solid #e1e1e1;
+}
+
+.team-showcase-block-editor .block-settings p,
+.team-filter-block-editor .block-settings p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.team-showcase-block-editor .block-settings strong,
+.team-filter-block-editor .block-settings strong {
+    color: #333;
+}
+
+.team-showcase-block-editor .block-description,
+.team-filter-block-editor .block-description {
+    font-size: 13px;
+    color: #666;
+    font-style: italic;
+    margin: 15px 0 0 0;
+}
+
+/* Block Inspector Controls */
+.components-panel__body-title {
+    font-weight: 600;
+}
+
+.components-base-control__help {
+    font-size: 12px;
+    font-style: italic;
+    color: #757575;
+}
+
+/* Block Hover States */
+.team-showcase-block-editor:hover,
+.team-filter-block-editor:hover {
+    border-color: #007cba;
+    background: #f0f6fc;
+}
+
+/* Selected Block State */
+.is-selected .team-showcase-block-editor,
+.is-selected .team-filter-block-editor {
+    border-color: #007cba;
+    background: #f0f6fc;
+}
+
+/* Responsive adjustments for block editor */
+@media (max-width: 768px) {
+    .team-showcase-block-preview,
+    .team-filter-block-preview {
+        max-width: 100%;
+    }
+    
+    .team-showcase-block-editor .block-settings,
+    .team-filter-block-editor .block-settings {
+        padding: 10px;
+    }
+}

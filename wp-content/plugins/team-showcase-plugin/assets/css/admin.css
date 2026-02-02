@@ -1,0 +1,133 @@
+/* Team Showcase Admin Styles */
+
+.team-showcase-meta-box table.form-table {
+    margin-top: 10px;
+}
+
+.team-showcase-meta-box .form-table th {
+    width: 150px;
+    vertical-align: top;
+    padding-top: 12px;
+}
+
+.team-showcase-meta-box .form-table td {
+    padding-bottom: 15px;
+}
+
+.team-showcase-meta-box .regular-text,
+.team-showcase-meta-box .large-text {
+    width: 100%;
+    max-width: 400px;
+}
+
+.team-showcase-meta-box .description {
+    font-style: italic;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Character counter */
+.character-counter {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.character-counter.over-limit {
+    color: #dc3232 !important;
+    font-weight: bold;
+}
+
+/* Social media icons preview */
+.social-preview {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.social-preview a {
+    display: inline-block;
+    padding: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+.social-preview a:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+/* Admin notice styling */
+.team-showcase-notice {
+    padding: 12px;
+    margin: 15px 0;
+    border-left: 4px solid #00a32a;
+    background: #f0f6fc;
+}
+
+.team-showcase-notice.error {
+    border-left-color: #dc3232;
+    background: #fef7f7;
+}
+
+.team-showcase-notice.warning {
+    border-left-color: #dba617;
+    background: #fcf9e8;
+}
+
+/* Meta box styling */
+.postbox .team-showcase-meta-box {
+    padding: 15px 20px;
+}
+
+.team-showcase-meta-box h4 {
+    margin: 20px 0 10px 0;
+    padding: 0;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #e1e1e1;
+    padding-bottom: 8px;
+}
+
+/* Skills input styling */
+#team_member_skills {
+    font-family: inherit;
+}
+
+/* Experience input styling */
+#team_member_experience {
+    width: 80px;
+}
+
+/* Media uploader button */
+.upload-photo-button {
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.photo-preview {
+    margin-top: 15px;
+    max-width: 150px;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.remove-photo-button {
+    margin-top: 8px;
+    color: #dc3232;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 12px;
+}
+
+.remove-photo-button:hover {
+    color: #a00;
+}

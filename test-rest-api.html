@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Showcase REST API Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #007cba;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .url {
+            background: #2d3748;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .test-button {
+            background: #007cba;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 5px 10px 0;
+        }
+        .test-button:hover {
+            background: #005a87;
+        }
+        .response {
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Team Showcase REST API Test</h1>
+        
+        <p>This page allows you to test the custom REST API endpoints for the Team Showcase plugin.</p>
+        
+        <div class="endpoint">
+            <h2>📋 Get All Team Members</h2>
+            <p><strong>Endpoint:</strong> GET /wp-json/2creative/v1/team-members</p>
+            <div class="url" id="endpoint1">http://localhost/Team%20Showcase%20Plugin/Team-Showcase-Plugin/wp-json/2creative/v1/team-members</div>
+            <button class="test-button" onclick="testEndpoint('endpoint1', 'response1')">Test Endpoint</button>
+            <button class="test-button" onclick="testEndpoint('endpoint1', 'response1', '?per_page=5')">Test with Limit (5)</button>
+            <div id="response1" class="response" style="display:none;"></div>
+        </div>
+
+        <div class="endpoint">
+            <h2>👤 Get Single Team Member</h2>
+            <p><strong>Endpoint:</strong> GET /wp-json/2creative/v1/team-members/{id}</p>
+            <div class="url" id="endpoint2">http://localhost/Team%20Showcase%20Plugin/Team-Showcase-Plugin/wp-json/2creative/v1/team-members/</div>
+            <input type="number" id="member-id" placeholder="Enter team member ID" min="1" value="1" style="padding: 8px; margin: 10px 5px; border: 1px solid #ddd; border-radius: 4px;">
+            <button class="test-button" onclick="testSingleMember()">Test Endpoint</button>
+            <button class="test-button" onclick="testSingleMember(999)">Test Invalid ID (999)</button>
+            <div id="response2" class="response" style="display:none;"></div>
+        </div>
+
+        <div class="endpoint">
+            <h2>📝 Response Format</h2>
+            <p>Each team member object includes:</p>
+            <ul>
+                <li><code>id</code> - Unique identifier</li>
+                <li><code>name</code> - Team member name</li>
+                <li><code>role</code> - Primary role/position</li>
+                <li><code>short_bio</code> - Brief description</li>
+                <li><code>photo_url</code> - Profile photo URL</li>
+                <li><code>permalink</code> - URL to team member page</li>
+                <li><code>extended</code> - Additional data (roles, departments, meta, etc.)</li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h2>🔗 Additional Endpoints Available</h2>
+            <p>Filter by role:</p>
+            <div class="url">http://localhost/Team%20Showcase%20Plugin/Team-Showcase-Plugin/wp-json/2creative/v1/team-members/role/{role-slug}</div>
+            <p>Filter by department:</p>
+            <div class="url">http://localhost/Team%20Showcase%20Plugin/Team-Showcase-Plugin/wp-json/2creative/v1/team-members/department/{department-slug}</div>
+        </div>
+    </div>
+
+    <script>
+        async function testEndpoint(elementId, responseId, params = '') {
+            const url = document.getElementById(elementId).textContent + params;
+            const responseElement = document.getElementById(responseId);
+            
+            responseElement.style.display = 'block';
+            responseElement.textContent = 'Loading...';
+            responseElement.className = 'response';
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                responseElement.textContent = JSON.stringify(data, null, 2);
+                responseElement.className = response.ok ? 'response success' : 'response error';
+                
+                // Add status info
+                const statusInfo = `\\n\\n--- Response Info ---\\nStatus: ${response.status} ${response.statusText}\\nURL: ${url}`;
+                responseElement.textContent += statusInfo;
+                
+            } catch (error) {
+                responseElement.textContent = 'Error: ' + error.message;
+                responseElement.className = 'response error';
+            }
+        }
+        
+        async function testSingleMember(id = null) {
+            const memberId = id || document.getElementById('member-id').value;
+            const baseUrl = document.getElementById('endpoint2').textContent;
+            const url = baseUrl + memberId;
+            
+            const responseElement = document.getElementById('response2');
+            responseElement.style.display = 'block';
+            responseElement.textContent = 'Loading...';
+            responseElement.className = 'response';
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                responseElement.textContent = JSON.stringify(data, null, 2);
+                responseElement.className = response.ok ? 'response success' : 'response error';
+                
+                // Add status info
+                const statusInfo = `\\n\\n--- Response Info ---\\nStatus: ${response.status} ${response.statusText}\\nURL: ${url}`;
+                responseElement.textContent += statusInfo;
+                
+            } catch (error) {
+                responseElement.textContent = 'Error: ' + error.message;
+                responseElement.className = 'response error';
+            }
+        }
+    </script>
+</body>
+</html>

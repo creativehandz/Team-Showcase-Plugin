@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Toggle Test - Vanilla JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Bio Toggle Functionality */
+        .bio-container {
+            position: relative;
+        }
+
+        .bio-container .bio-text {
+            margin: 0 0 10px 0;
+        }
+
+        .bio-preview:after {
+            content: "...";
+            color: #999;
+        }
+
+        .bio-remaining {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(-10px);
+            display: inline;
+        }
+
+        .bio-remaining.expanded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bio-remaining:before {
+            content: " ";
+        }
+
+        .bio-toggle {
+            background: none;
+            border: none;
+            color: #007cba;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 500;
+            padding: 0;
+            text-decoration: underline;
+            transition: color 0.3s ease;
+            margin-top: 5px;
+        }
+
+        .bio-toggle:hover {
+            color: #005a87;
+        }
+
+        .bio-toggle:focus {
+            outline: 2px solid #007cba;
+            outline-offset: 2px;
+        }
+
+        .team-member-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bio Toggle Test - Vanilla JavaScript</h1>
+    
+    <div class="team-member-card">
+        <h3>John Doe</h3>
+        <p><strong>Position:</strong> Senior Developer</p>
+        
+        <!-- Test Bio 1 -->
+        <div class="team-member-bio">
+            <div class="bio-container">
+                <p class="bio-text">
+                    <span class="bio-preview">John is a passionate software developer with over 10 years of experience in building scalable web applications</span>
+                    <span class="bio-remaining" style="display: none;">. He specializes in JavaScript, Python, and cloud technologies. John has led numerous successful projects and is known for his innovative problem-solving approach and mentorship of junior developers.</span>
+                </p>
+                <button class="bio-toggle" type="button" aria-expanded="false">
+                    <span class="read-more">Read more</span>
+                    <span class="read-less" style="display: none;">Read less</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-member-card">
+        <h3>Jane Smith</h3>
+        <p><strong>Position:</strong> UX Designer</p>
+        
+        <!-- Test Bio 2 -->
+        <div class="team-member-bio">
+            <div class="bio-container">
+                <p class="bio-text">
+                    <span class="bio-preview">Jane is a creative UX designer who believes in user-centered design principles</span>
+                    <span class="bio-remaining" style="display: none;">. She has worked with Fortune 500 companies to create intuitive and accessible digital experiences. Jane holds a Master's degree in Human-Computer Interaction and regularly speaks at design conferences worldwide.</span>
+                </p>
+                <button class="bio-toggle" type="button" aria-expanded="false">
+                    <span class="read-more">Read more</span>
+                    <span class="read-less" style="display: none;">Read less</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Vanilla JavaScript Bio Toggle Functionality
+        var BioToggle = {
+            init: function() {
+                this.bindEvents();
+            },
+
+            bindEvents: function() {
+                var self = this;
+                
+                // Event delegation for bio toggles
+                document.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('bio-toggle') || e.target.closest('.bio-toggle')) {
+                        e.preventDefault();
+                        
+                        var button = e.target.classList.contains('bio-toggle') ? 
+                                    e.target : e.target.closest('.bio-toggle');
+                        
+                        self.handleToggle(button);
+                    }
+                });
+            },
+
+            handleToggle: function(button) {
+                console.log('🔘 Bio Toggle Clicked');
+                
+                var container = button.closest('.bio-container');
+                var remaining = container.querySelector('.bio-remaining');
+                var readMore = button.querySelector('.read-more');
+                var readLess = button.querySelector('.read-less');
+                var isExpanded = button.getAttribute('aria-expanded') === 'true';
+                
+                console.log('📊 Toggle State:', {
+                    isExpanded: isExpanded,
+                    remainingElement: remaining,
+                    remainingText: remaining ? remaining.textContent : 'NOT FOUND',
+                    remainingDisplay: remaining ? remaining.style.display : 'N/A'
+                });
+                
+                if (isExpanded) {
+                    console.log('📉 Collapsing bio...');
+                    // Collapse
+                    remaining.classList.remove('expanded');
+                    readMore.style.display = 'inline';
+                    readLess.style.display = 'none';
+                    button.setAttribute('aria-expanded', 'false');
+                    
+                    // Hide after animation
+                    setTimeout(function() {
+                        if (button.getAttribute('aria-expanded') === 'false') {
+                            remaining.style.display = 'none';
+                            console.log('✅ Bio collapsed and hidden');
+                        }
+                    }, 300);
+                } else {
+                    console.log('📈 Expanding bio...');
+                    console.log('📄 Remaining text content:', remaining.textContent);
+                    
+                    // Expand
+                    remaining.style.display = 'inline';
+                    
+                    // Force reflow then add expanded class
+                    remaining.offsetHeight;
+                    remaining.classList.add('expanded');
+                    
+                    readMore.style.display = 'none';
+                    readLess.style.display = 'inline';
+                    button.setAttribute('aria-expanded', 'true');
+                    
+                    console.log('✅ Bio expanded, final state:', {
+                        display: remaining.style.display,
+                        hasExpandedClass: remaining.classList.contains('expanded'),
+                        opacity: window.getComputedStyle(remaining).opacity,
+                        transform: window.getComputedStyle(remaining).transform
+                    });
+                }
+            },
+
+        };
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            BioToggle.init();
+        });
+    </script>
+</body>
+</html>

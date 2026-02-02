@@ -1,0 +1,17 @@
+Test Page for Department Tabs
+
+Use this shortcode to test the department tabs:
+
+[team_showcase_filters show_department_tabs="true" show_search="true" show_role_filter="false"]
+
+<div id="team-showcase-results">
+[team_showcase columns="3" show_bio="true" bio_limit="150"]
+</div>
+
+The tabs should show actual department names from your WordPress admin. If you see "Bio", "Contact", "Projects", these might be from a different taxonomy or old data.
+
+To fix this:
+1. Go to WordPress Admin > Team Members > Departments
+2. Make sure you have actual departments created
+3. Assign team members to those departments
+4. The tabs will automatically show those department names
